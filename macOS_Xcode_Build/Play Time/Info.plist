@@ -28,7 +28,7 @@
             <string>MacOSX</string>
         </array>
         <key>CFBundleVersion</key>
-        <string>10</string>
+        <string>15</string>
         <key>LSApplicationCategoryType</key>
         <string>public.app-category.action-games</string>
         <key>LSMinimumSystemVersion</key>
