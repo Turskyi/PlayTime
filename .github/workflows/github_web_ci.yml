@@ -10,11 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@main
+        uses: actions/checkout@v4
       - name: Deploy to Firebase hosting
-        uses: w9jds/firebase-action@master
+        uses: w9jds/firebase-action@v16.0.1
         with:
           args: deploy --only hosting --public build
         env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROJECT_ID: play-time-2d

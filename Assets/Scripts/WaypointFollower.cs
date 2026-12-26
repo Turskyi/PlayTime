@@ -11,6 +11,10 @@ public class WaypointFollower : MonoBehaviour
 
     private void Update()
     {
+        if (waypoints == null || waypoints.Length == 0) return;
+        if (currentWaypointIndex >= waypoints.Length) return;
+        if (waypoints[currentWaypointIndex] == null) return;
+
         if (Vector2.Distance(waypoints[currentWaypointIndex].transform.position, transform.position) < .1f)
         {
             currentWaypointIndex++;
@@ -19,6 +23,10 @@ public class WaypointFollower : MonoBehaviour
                 currentWaypointIndex = 0;
             }
         }
-        transform.position = Vector2.MoveTowards(transform.position, waypoints[currentWaypointIndex].transform.position, Time.deltaTime * speed);
+
+        if (currentWaypointIndex < waypoints.Length && waypoints[currentWaypointIndex] != null)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, waypoints[currentWaypointIndex].transform.position, Time.deltaTime * speed);
+        }
     }
 }

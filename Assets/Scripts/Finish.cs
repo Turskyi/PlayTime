@@ -15,16 +15,68 @@ public class Finish : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.name == "Player" && !levelCompleted)
+        if ((collision.gameObject.CompareTag("Player") || collision.gameObject.name == "Player") && !levelCompleted)
         {
-            finishSound.Play();
             levelCompleted = true;
-            Invoke("CompleteLevel", 2f);
+
+            // Unparent player from moving platform immediately to prevent scene graph corruption
+            collision.gameObject.transform.SetParent(null);
+
+            if (finishSound != null)
+            {
+                finishSound.Play();
+            }
+
+            if (GameManager.Instance != null)
+            {
+                int timeBonus = Mathf.CeilToInt(GameManager.Instance.levelTimer) * 10;
+                GameManager.Instance.AddScore(timeBonus);
+                GameManager.Instance.UnlockNextLevel(SceneManager.GetActiveScene().buildIndex);
+                GameManager.Instance.ResetCheckpoint();
+            }
+
+            if (RetroHUD.Instance != null)
+            {
+                RetroHUD.Instance.TriggerCatchphrase("VICTORY!", transform.position + Vector3.up * 1.5f);
+            }
+
+            StartCoroutine(CompleteLevelRoutine());
         }
     }
 
-    private void CompleteLevel()
+    private IEnumerator CompleteLevelRoutine()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        yield return new WaitForSeconds(2f);
+
+        string currentSceneName = SceneManager.GetActiveScene().name;
+
+        if (currentSceneName == "Level 1" || currentSceneName == "Level 1-1")
+        {
+            SceneManager.LoadScene("Level 1-2");
+        }
+        else if (currentSceneName == "Level 1-2")
+        {
+            SceneManager.LoadScene("Level 1-3");
+        }
+        else if (currentSceneName == "Level 1-3")
+        {
+            SceneManager.LoadScene("Level 1-4 Boss");
+        }
+        else if (currentSceneName == "Level 1-4 Boss")
+        {
+            SceneManager.LoadScene("WorldMap");
+        }
+        else
+        {
+            int nextSceneIndex = SceneManager.GetActiveScene().buildIndex + 1;
+            if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
+            {
+                SceneManager.LoadScene(nextSceneIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene("WorldMap");
+            }
+        }
     }
 }
