@@ -157,6 +157,19 @@ public static class Level3Builder
         SimulationMode2D previousSimulationMode = Physics2D.simulationMode;
         try
         {
+            terrain.RefreshAllTiles();
+            TilemapCollider2D tilemapCollider = terrain.GetComponent<TilemapCollider2D>();
+            if (tilemapCollider != null)
+            {
+                tilemapCollider.enabled = false;
+                tilemapCollider.enabled = true;
+            }
+            CompositeCollider2D composite = terrain.GetComponent<CompositeCollider2D>();
+            if (composite != null)
+            {
+                composite.GenerateGeometry();
+            }
+
             body.velocity = Vector2.zero;
             Physics2D.simulationMode = SimulationMode2D.Script;
             Physics2D.SyncTransforms();
@@ -306,7 +319,8 @@ public static class Level3Builder
             body.bodyType = RigidbodyType2D.Static;
             body.simulated = true;
             TilemapCollider2D collider = go.AddComponent<TilemapCollider2D>();
-            collider.usedByComposite = false;
+            collider.usedByComposite = true;
+            go.AddComponent<CompositeCollider2D>();
         }
 
         return map;
@@ -325,10 +339,16 @@ public static class Level3Builder
         }
 
         TilemapCollider2D tilemapCollider = map.GetComponent<TilemapCollider2D>();
-        if (map.gameObject.layer != LayerMask.NameToLayer("Ground") || tilemapCollider == null || !tilemapCollider.enabled)
+        CompositeCollider2D compositeCollider = map.GetComponent<CompositeCollider2D>();
+        if (map.gameObject.layer != LayerMask.NameToLayer("Ground") || tilemapCollider == null || !tilemapCollider.enabled || compositeCollider == null || !compositeCollider.enabled || !tilemapCollider.usedByComposite)
         {
-            throw new InvalidOperationException("The Crystal Mine ground must use the Ground layer and an enabled TilemapCollider2D.");
+            throw new InvalidOperationException("The Crystal Mine ground must use the Ground layer, an enabled TilemapCollider2D with usedByComposite enabled, and an enabled CompositeCollider2D.");
         }
+
+        map.RefreshAllTiles();
+        tilemapCollider.enabled = false;
+        tilemapCollider.enabled = true;
+        compositeCollider.GenerateGeometry();
     }
 
     private static TileBase LoadTerrainTile(int index)
@@ -338,6 +358,10 @@ public static class Level3Builder
         if (tile == null)
         {
             throw new InvalidOperationException("Missing cavern tile " + path);
+        }
+        if (tile is Tile unityTile)
+        {
+            unityTile.colliderType = Tile.ColliderType.Grid;
         }
         return tile;
     }
