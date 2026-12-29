@@ -100,7 +100,7 @@ The campaign builds incrementally **one level at a time**, preserving all baseli
 
 1. **Build One Level at a Time (Expanded Scope for 5+):**
    - Create a dedicated C# Editor Builder script for the target level.
-   - **Twice the Scale (Levels 5+):** All future levels (Level 5 and beyond) must be approximately **twice as large/long** (extended vertical/horizontal traversal, multi-stage platforming routes) compared to Levels 1–4.
+   - **Twice the Scale & High Challenge Density (Levels 6+):** All future levels must be approximately **twice as large/long** with **high challenge density**—no level should be beatable simply by holding run and jumping. They must require active reflex timing, complex obstacle dodging, and multi-layered platforming combinations.
    - **New Hazard Variety:** Avoid overusing rotating saws; introduce new region-specific environmental obstacles (e.g., Trypillian sun-blades, frost icicles, falling debris).
    - Generate scene geometry, tilemaps, hazards, audio links, and collectibles programmatically in batch mode.
    - **Absolute Human Uniqueness Rule:** Zero duplication of platforming structures, layout flow, or mechanics. From a human player's perspective, every new level must feel as distinct, creative, and unique from prior levels as Level 3 was from Level 2 and Level 1. Changing numerical coordinates or sprite tint colors on a cloned level structure is strictly forbidden.

@@ -96,6 +96,15 @@ a no-op (same as Level 3).
 - Version bumps: `ProjectSettings.asset` `bundleVersion`, `buildNumber.Standalone`,
   `AndroidBundleVersionCode` (HEAD may lag the working-tree bump; increment the
   working value).
+- `Level5Builder.cs` + `Assets/Scenes/Level 5.unity` (Trypillian Sun Temple) exist:
+  no saws; hazards are Trypillian Sun-Blades (`SunBladeSpin`, tag `Trap`, trigger
+  1.9x1.9) and Crumbling Clay slabs (`CrumblingClay`, collapses 1s after contact,
+  layer `Ground`, 11 slabs). Gold-clay terrain set: 51-53/70-72/87-89; emblems
+  104-105/122-123. `Level5Art/` = TrypillianSunAltar, GoldenClayPillar,
+  CrumblingClayPlatform, SunBlade. BGM `BGM_05.wav` (unique track, composed via
+  `Tools/compose_bgm05.py`; L1=BGM_03, L2=BGM_02, L3=BGM_01, L4=BGM_04). Route: SunGate(-4..10) ..
+  SunAltar(178..190) .. TomeDais(194..201), ferry from AltarLanding(134..142)
+  to AltarRoof(146..154). Finish routes Level 4->5->End Screen; version 1.1.9.
 - `Finish.cs` routing branches on `SceneManager.GetActiveScene().name`; keep the
   `Level N` -> `Level N+1` -> `End Screen` chain.
 - Do not commit or `git add` unless asked; the working tree may already contain

@@ -64,6 +64,10 @@ public class Finish : MonoBehaviour
         }
         else if (currentSceneName == "Level 4")
         {
+            SceneManager.LoadScene("Level 5");
+        }
+        else if (currentSceneName == "Level 5")
+        {
             SceneManager.LoadScene("End Screen");
         }
         else
