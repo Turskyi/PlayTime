@@ -56,11 +56,11 @@ The campaign builds incrementally **one level at a time**, preserving all baseli
 
 ---
 
-### Level 4: Carpathian Pine Ledges (Next Target)
+### Level 4: Carpathian Pine Ledges (Completed & Built)
 * **Theme:** High-altitude mountain pine forest overlooking misty Ukrainian Carpathian peaks (`#1a382b` deep forest sky).
 * **Cultural Landmarks:** Inuksuk stone landmark, Sunflower glade, and Carpathian log platforms.
 * **Mechanics:** Steep vertical staircase climbs, swaying log platforms over deep spike chasms, flying eagle hazards, and a hidden Waving Snail in a pine hollow.
-* **BGM:** Upbeat folk-chiptune melody.
+* **BGM:** Upbeat folk-chiptune melody (`BGM_02.wav`).
 
 ---
 
@@ -98,9 +98,12 @@ The campaign builds incrementally **one level at a time**, preserving all baseli
 
 ## 4. Incremental Build Rules & Testing Protocol
 
-1. **Build One Level at a Time:**
-   - Create a dedicated C# Editor Builder script for the target level (e.g., `Level4Builder.cs`).
+1. **Build One Level at a Time (Expanded Scope for 5+):**
+   - Create a dedicated C# Editor Builder script for the target level.
+   - **Twice the Scale (Levels 5+):** All future levels (Level 5 and beyond) must be approximately **twice as large/long** (extended vertical/horizontal traversal, multi-stage platforming routes) compared to Levels 1–4.
+   - **New Hazard Variety:** Avoid overusing rotating saws; introduce new region-specific environmental obstacles (e.g., Trypillian sun-blades, frost icicles, falling debris).
    - Generate scene geometry, tilemaps, hazards, audio links, and collectibles programmatically in batch mode.
+   - **Absolute Human Uniqueness Rule:** Zero duplication of platforming structures, layout flow, or mechanics. From a human player's perspective, every new level must feel as distinct, creative, and unique from prior levels as Level 3 was from Level 2 and Level 1. Changing numerical coordinates or sprite tint colors on a cloned level structure is strictly forbidden.
 2. **Automated & In-Editor Verification:**
    - Run jump/hazard clearance validation and ground-contact simulation.
    - Verify that `Start Screen`, `Level 1`, `Level 2`, `Level 3`, and `End Screen` remain 100% untouched (`git diff --name-only`).

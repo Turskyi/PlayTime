@@ -5,11 +5,102 @@
   batch mode, running tests or verification scripts, or restarting an app to
   release a lock when safe to do so). Only hand off steps that genuinely require
   human input, credentials, hardware, or interactive playtesting/judgment.
-- **Preserve baseline scenes:** Keep `Start Screen`, `Level 1`, `Level 2`, and
-  `End Screen` untouched unless the user explicitly asks to modify them.
+- **Preserve baseline scenes:** Keep `Start Screen`, `Level 1`, `Level 2`, `Level 3`,
+  and `End Screen` untouched unless the user explicitly asks to modify them.
+- **Absolute Human Uniqueness Rule:** Zero duplication of platforming structures,
+  layout flow, or mechanics. From a human player's perspective, every new level
+  must feel as distinct, creative, and unique from prior levels as Level 3 was
+  from Level 2 and Level 1. Changing numerical coordinates or sprite tint colors
+  on a cloned level structure is strictly forbidden.
 - **Unity scene safety:** When rebuilding scenes via C# Editor scripts in batch
   mode, close Unity cleanly (never force-kill unless hung), confirm
   `Temp/UnityLockfile` is gone, inspect the batch log for errors, and reopen the
   project if the user was working in it.
 
-# This file should never exceed 200 lines of code, meaning, this line should never be below line number 200. If we need to add something to this file, we simply have to remove something less critical.
+---
+
+## Project Facts (verify against the code if anything looks stale)
+
+(The detailed notes below were added after building Level 4; trim older entries
+if the file approaches its 200-line cap.)
+
+**Physics & jump windows** (`PlayerMovement`: `moveSpeed=7`, `jumpForce=14`;
+`Physics2D.gravity.y * gravityScale` with gravity scale 3 = `-29.43`; `dt=0.02`;
+player `BoxCollider2D` 1.074 x 1.586; hold jump; releasing cuts vy in half):
+- Certified held-jump windows (takeoff offsets -1.0..+1.5 from an edge):
+  rise 2 -> gap 3.2..4.8; rise 1 -> gap 2.5..5.5; rise 0 -> gap <= 6.1.
+- Max rise 3.33; **rise 3 is not practically feasible** for late takeoffs.
+- **A ledge sitting in the x-range of a jump arc must clear >= 5 units above the
+takeoff surface** (arc apex 3.33 + player height 1.59). Tight zig-zag ladders and
+stacked overhangs get blocked by the target-above; that is not a level bug, it is physics.
+- Tilemap grounds need `CompositeCollider2D` (`usedByComposite = true`) on the
+`Ground` layer or tile seams snag the player.
+
+**Moving platforms** (`Moving Platform.prefab`, `WaypointFollower`):
+- Prefab solid `BoxCollider2D` is 2.0 wide, `offset.y = -0.035602927`, height
+`0.17957377`; prefab body is 2 units wide. Scale X=2 for a 4-wide platform.
+- `WaypointFollower` reverses when `Vector2.Distance < 0.1` of a waypoint, so a
+platform reaches about `wp.y - 0.1` at the top and `wp.y + 0.1` at the bottom.
+For a flush peak: `upperWpY = surfaceY - PlatformTopOffset + 0.1`. For a flush
+lower stop: `lowerWpY = surfaceY - PlatformTopOffset - 0.1`.
+- Horizontal ferries: the turnaround offset applies in X (waypoint y fixes the
+platform top exactly). Board/step by walking when the edge is within ~0.1 of the shore.
+- `WaypointFollower` supports any waypoint count -> use diagonal lifts (2 waypoints)
+liberally; they are unused in L1-L3.
+
+**Hazards / prefabs**
+- `Saw.prefab` collider ~2.145 x 2.164, placed in chasms ~1.5-3 units below the
+arc; centered in the chasm (not intersecting ledges).
+- `Spikes.prefab` collider ~0.840 x 0.354; place on a wide ledge with side margin,
+and validate a jump that clears them and still lands.
+- `PlayerLife` kills on tag `Trap` or a name containing `Spike`/`Saw`/`Trap`.
+- Flying hazards: build an eagle from
+`Assets/SunnyLand Artwork/Sprites/Enemies/eagle/eagle-attack-1.png` (reimport as
+Single, 32 PPU), `SpriteRenderer` + `BoxCollider2D` (not trigger) +
+`EnemyController` with `isFlying=true`, `waypoints` = two transforms. Player takes
+`TakeDamage` on touch and can stomp it.
+
+**Assets & imports**
+- Terrain tiles: `Assets/Pixel Adventure 1/Assets/Terrain/Tiles/Terrain (16x16) 1_N.asset`.
+Green grass-topped set: tops 0/1/2 (+corner variants 3/4), middle 18-20, bottom 36-38;
+cyan stone set used by Level 3: 96-98 / 114-118 / 132-134. Set `Tile.colliderType =
+Grid`.
+- Background tile assets only exist for `Blue`, `Pink`, `Yellow` (`Background/Tiles/*_0..15`).
+No Green/Brown slice set: tint tiles via `Tilemap.SetTileFlags(cell, TileFlags.None)` +
+`SetColor(cell, ...)` (`TilemapRenderer` has no color property).
+- `Level4Art/`: `InuksukLandmark.png`, `SunflowerGlade.png`, `SecretTome.png`,
+`BaconPancake.png`, `WavingSnail.png`; import as Single sprite at 32 PPU.
+- BGM tracks: `Assets/CasualGameBGM05/BGM_01..04.wav`. Each level references a GUID;
+Level 4 should keep `BGM_04.wav`. Audio node pattern: `AudioSource` (playOnAwake,
+loop, `spatialBlend=0`).
+- Template scene is `Assets/Scenes/Level 2.unity`; it has root objects `Player`,
+`Main Camera`, `Canvas`, `EventSystem`. Keep those, destroy the rest.
+- `RetroHUD`/`worldText` does NOT exist in the Level 2 template, so `SetWorldName` is
+a no-op (same as Level 3).
+- Camera: template camera preserved; set orthographic + `backgroundColor`; attach
+`CameraController` with `player` ref. Ortho size is ~5 (10 units tall).
+
+**Scene build/verify workflow**
+- Unity binary: `/Applications/Unity/Hub/Editor/2022.3.62f3/Unity.app/Contents/MacOS/Unity`.
+- Run: `Unity -batchmode -nographics -quit -projectpath "$PWD" -executeMethod
+  Level4Builder.GenerateLevel4 -logFile /tmp/<name>.log`; then grep the log for
+  `error CS|Exception|Created Level|<verify message>`.
+- A stale `Temp/UnityLockfile` often remains after a `-batchmode` exit. Confirm no
+  `Unity.app` process and no `lsof` holder, then `rm -f Temp/UnityLockfile` before rerunning.
+- Verify-scene-independent: extract tilemap `- first: {x:, y:, z:}` entries and
+  `m_Name` from the saved `.unity` with a small Python YAML splitter to check
+  the exact geometry; prefab instances appear as `PrefabInstance` (`--- !u!1001`),
+  not under GameObject `m_Name`.
+- `EditorBuildSettings.asset` may already list Level 4 (a prior pass added it);
+  confirm the scene GUID in `Assets/Scenes/Level 4.unity.meta` matches before editing.
+- Version bumps: `ProjectSettings.asset` `bundleVersion`, `buildNumber.Standalone`,
+  `AndroidBundleVersionCode` (HEAD may lag the working-tree bump; increment the
+  working value).
+- `Finish.cs` routing branches on `SceneManager.GetActiveScene().name`; keep the
+  `Level N` -> `Level N+1` -> `End Screen` chain.
+- Do not commit or `git add` unless asked; the working tree may already contain
+  pre-staged changes from past sessions — leave unrelated ones alone.
+
+---
+
+# This file should never exceed 200 lines of code, meaning, this line should never be below line number 200. This rule should be always the last one, so we could check that it does not go bellow line 200. If we need to add something to this file, we simply have to remove something less critical.

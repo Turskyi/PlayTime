@@ -111,13 +111,10 @@ baseline scenes, the AI needs access to:
     - All new work must be built strictly on top of these existing assets
       without breaking or modifying the working baseline.
 
-2. **The "Zero Copy-Paste" Variety Requirement:**
-    - Every single new level added to the campaign MUST maintain the **same
-      degree of contrast and uniqueness** as exists between `Level 1` and
-      `Level 2`.
-    - **NO COPY-PASTE:** No duplicated platforming layouts, no recycled
-      background art, no identical hazard placements, and no repeated background
-      music tracks across new levels.
+2. **The "Zero Duplication & Human Uniqueness" Requirement:**
+    - From a human player's perspective, every new level MUST feel as completely distinct, creative, and unique from prior levels as Level 3 was from Level 2 and Level 1.
+    - **ABSOLUTELY ZERO STRUCTURAL DUPLICATION:** Shifting numerical coordinates, scaling platform widths, or recoloring background tiles on a cloned level structure is strictly forbidden.
+    - Every new level must introduce new platforming geometries, new jump arc flows, distinct hazard arrangements, unique landmarks, and a unique background music track.
 
 3. **Required Level Elements for Every New Stage:**
     - **Unique Platforming Geometry:** Distinct jump distances, vertical climbs,
