@@ -36,6 +36,43 @@ or methods, no commented-out code.
 <img src="screenshots/start_scene.png" width="600"  alt="screenshot with start scene">
 <img src="screenshots/level_one.png" width="600"  alt="screenshot with level one">
 
+---
+
+## The World of Play Time: Dim's Adventure
+
+Set in a parallel homage universe inspired by animated fantasy cartoons like *Adventure Time* (specifically the parallel universe concept of *Fionna and Cake*):
+
+* **Main Hero:** **Dim** (a brave pixel hero, short for Dmytro).
+* **The Multiverse Setting:** A whimsical realm of floating sky islands, ancient sun temples, crystal caverns, and enchanted mountain forests infused with **Ukrainian and Canadian cultural semantics and folklore**:
+  * **Ukrainian Semantics:** Pysanka (Easter egg) Sun Compasses, Trypillian solar temple pillars, Carpathian Pine Peaks, Dnipro River Glaciers, Bandura chimes, Sunflower Glades, Tryzub Hero Flags.
+  * **Canadian Semantics:** Maple-Aurora skies, Rocky Mountain Ledges, Prairie Horizon Caverns, Great Shield Granite Towers, Inuksuk landmarks, Beaver-Dam floating log platforms.
+  * **Whimsical Adventure Vibe:** Playful enemy stomping, floating retro text popups (*"MATHEMATICAL!"*, *"ALGEBRAIC!"*, *"РОМБІЧНО!"*), secret waving snails, bacon pancakes, and crystal gems.
+
+### Full 8-Level Campaign Overview
+
+```text
+[ Start Screen ]
+       │
+   Level 1  ──> Grasslands (Green grassland theme, original saws & spikes)
+       │
+   Level 2  ──> Pink Cake Land (Pink cake theme, moving platforms)
+       │
+   Level 3  ──> Maple-Aurora Cavern (Canadian Aurora Cavern, Crystal Lift, Pysanka Compass)
+       │
+   Level 4  ──> Carpathian Pine Ledges (Carpathian mountain forest, flying eagles, log lifts)
+       │
+   Level 5  ──> Trypillian Sun Temple (Trypillian Altar, Crumbling Clay, Sun-Blades)
+       │
+   Level 6  ──> Dnipro Glacial Abysses (Slippery Ice Physics, Falling Icicles, Ice Floes)
+       │
+   Level 7  ──> Prairie Shield Citadel (Granite Towers, Wall-Bounce Surfaces, Double Saws)
+       │
+   Level 8  ──> Cosmic Aurora Citadel (GRAND FINALE: Celestial Castle, Aurora Bounce Pads,
+       │        Starlight Phase Platforms, Comet Pendulums, Aurora Sentinel Boss, Final Crown)
+       │
+ [ End Screen ]
+```
+
 ## How to Run & Test Locally
 
 ### Option 1: Play Instantly in Unity Editor (Recommended)
