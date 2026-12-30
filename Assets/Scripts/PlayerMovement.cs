@@ -38,10 +38,30 @@ public class PlayerMovement : MonoBehaviour
 
         dirX = Input.GetAxisRaw("Horizontal");
 
-        rigidbody2d.velocity = new Vector2(dirX * moveSpeed, rigidbody2d.velocity.y);
+        // Ground check & coyote time (+ optional slippery ice surface detection for Level 6+)
+        Collider2D groundCollider = GetGroundCollider();
+        SlipperyIce iceSurface = groundCollider != null ? groundCollider.GetComponent<SlipperyIce>() : null;
 
-        // Ground check & coyote time
-        if (IsGrounded())
+        float nextVx;
+        if (iceSurface != null)
+        {
+            float targetVx = dirX * moveSpeed;
+            float currentVx = rigidbody2d.velocity.x;
+            float rate = dirX == 0f
+                ? iceSurface.SlideDeceleration
+                : (Mathf.Abs(currentVx) < 0.5f || Mathf.Sign(dirX) == Mathf.Sign(currentVx)
+                    ? iceSurface.Acceleration
+                    : iceSurface.TurnDeceleration);
+            nextVx = Mathf.MoveTowards(currentVx, targetVx, rate * Time.deltaTime);
+        }
+        else
+        {
+            nextVx = dirX * moveSpeed;
+        }
+
+        rigidbody2d.velocity = new Vector2(nextVx, rigidbody2d.velocity.y);
+
+        if (groundCollider != null)
         {
             coyoteTimeCounter = coyoteTime;
         }
@@ -120,7 +140,13 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        if (playerCollider == null) return false;
-        return Physics2D.BoxCast(playerCollider.bounds.center, playerCollider.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
+        return GetGroundCollider() != null;
+    }
+
+    private Collider2D GetGroundCollider()
+    {
+        if (playerCollider == null) return null;
+        RaycastHit2D hit = Physics2D.BoxCast(playerCollider.bounds.center, playerCollider.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
+        return hit.collider;
     }
 }

@@ -105,6 +105,15 @@ a no-op (same as Level 3).
   `Tools/compose_bgm05.py`; L1=BGM_03, L2=BGM_02, L3=BGM_01, L4=BGM_04). Route: SunGate(-4..10) ..
   SunAltar(178..190) .. TomeDais(194..201), ferry from AltarLanding(134..142)
   to AltarRoof(146..154). Finish routes Level 4->5->End Screen; version 1.1.9.
+- `Level6Builder.cs` + `Assets/Scenes/Level 6.unity` (Dnipro Glacial Abysses) exist:
+  4-act plunging/rising frozen canyon (`x=[-11..340]`, span 351 >3x L1-L4), sky `#1e3a4c`,
+  granite tiles 56-58/76-77/90-91 (+78/92 odd edge), 14 `SlipperyIce` slabs (`PlayerMovement`
+  checks grounded collider for `SlipperyIce`; zero change in L1-L5), 12 `FallingIcicle` traps
+  (telegraph 0.38s, anti-coast trigger 5.6u), 9 animated `Vulture` patrols (`vulture1.controller`),
+  6 fast ice-floes incl. counter-phase twin ferries & 4-WP diamond circuit, 3 checkpoints.
+  `Level6Art/` = FrozenInuksuk, DniproIceArch, IceBaconPancake, SlipperyIceSlab, FallingIcicle,
+  FrostSecretTome, FrostWavingSnail. BGM `BGM_06.wav` (`Tools/compose_bgm06.py`).
+  Finish routes Level 5->6->End Screen; version 1.2.0 (build 21).
 - `Finish.cs` routing branches on `SceneManager.GetActiveScene().name`; keep the
   `Level N` -> `Level N+1` -> `End Screen` chain.
 - Do not commit or `git add` unless asked; the working tree may already contain

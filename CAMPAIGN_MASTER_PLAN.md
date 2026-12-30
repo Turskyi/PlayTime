@@ -64,7 +64,7 @@ The campaign builds incrementally **one level at a time**, preserving all baseli
 
 ---
 
-### Level 5: Trypillian Sun Temple
+### Level 5: Trypillian Sun Temple (Completed & Released)
 * **Theme:** Ancient sun-worshiping temple ruins with golden clay pillars and Trypillian solar motifs (`#42291a` warm amber sky).
 * **Cultural Landmarks:** Trypillian Sun Altar and Secret Tome containing ancient wisdom.
 * **Mechanics:** Rotating sun-blade traps, crumbling clay platforms that collapse 1s after contact, and Pysanka compass checkpoint.
@@ -72,11 +72,11 @@ The campaign builds incrementally **one level at a time**, preserving all baseli
 
 ---
 
-### Level 6: Dnipro Glacial Abysses
+### Level 6: Dnipro Glacial Abysses (Completed & Released)
 * **Theme:** Frozen glacial canyon inspired by northern Canadian shield ice and winter Dnipro river iceflows (`#1e3a4c` glacial ice sky).
 * **Cultural Landmarks:** Frozen Inuksuk landmark and Ice-crystal Bacon Pancake.
-* **Mechanics:** Slippery ice platform physics, falling icicles, fast moving ice-floe lifts, flying vulture enemies.
-* **BGM:** Frost chiptune melody.
+* **Mechanics:** Slippery ice platform physics (`SlipperyIce.cs`), falling icicles (`FallingIcicle.cs`), fast moving ice-floe lifts, flying vulture enemies.
+* **BGM:** Custom Frost chiptune melody (`compose_bgm06.py`).
 
 ---
 
