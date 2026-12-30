@@ -40,13 +40,23 @@ or methods, no commented-out code.
 
 ## The World of Play Time: Dim's Adventure
 
-Set in a parallel homage universe inspired by animated fantasy cartoons like *Adventure Time* (specifically the parallel universe concept of *Fionna and Cake*):
+Set in a parallel homage universe inspired by animated fantasy cartoons like
+*Adventure Time* (specifically the parallel universe concept of *Fionna and
+Cake*):
 
 * **Main Hero:** **Dim** (a brave pixel hero, short for Dmytro).
-* **The Multiverse Setting:** A whimsical realm of floating sky islands, ancient sun temples, crystal caverns, and enchanted mountain forests infused with **Ukrainian and Canadian cultural semantics and folklore**:
-  * **Ukrainian Semantics:** Pysanka (Easter egg) Sun Compasses, Trypillian solar temple pillars, Carpathian Pine Peaks, Dnipro River Glaciers, Bandura chimes, Sunflower Glades, Tryzub Hero Flags.
-  * **Canadian Semantics:** Maple-Aurora skies, Rocky Mountain Ledges, Prairie Horizon Caverns, Great Shield Granite Towers, Inuksuk landmarks, Beaver-Dam floating log platforms.
-  * **Whimsical Adventure Vibe:** Playful enemy stomping, floating retro text popups (*"MATHEMATICAL!"*, *"ALGEBRAIC!"*, *"РОМБІЧНО!"*), secret waving snails, bacon pancakes, and crystal gems.
+* **The Multiverse Setting:** A whimsical realm of floating sky islands, ancient
+  sun temples, crystal caverns, and enchanted mountain forests infused with
+  **Ukrainian and Canadian cultural semantics and folklore**:
+    * **Ukrainian Semantics:** Pysanka (Easter egg) Sun Compasses, Trypillian
+      solar temple pillars, Carpathian Pine Peaks, Dnipro River Glaciers,
+      Bandura chimes, Sunflower Glades, Tryzub Hero Flags.
+    * **Canadian Semantics:** Maple-Aurora skies, Rocky Mountain Ledges, Prairie
+      Horizon Caverns, Great Shield Granite Towers, Inuksuk landmarks,
+      Beaver-Dam floating log platforms.
+    * **Whimsical Adventure Vibe:** Playful enemy stomping, floating retro text
+      popups (*"MATHEMATICAL!"*, *"ALGEBRAIC!"*, *"РОМБІЧНО!"*), secret waving
+      snails, bacon pancakes, and crystal gems.
 
 ### Full 8-Level Campaign Overview
 
@@ -96,8 +106,8 @@ Set in a parallel homage universe inspired by animated fantasy cartoons like *Ad
 
 1. Open the project in **Unity Editor**.
 2. Go to **File > Build Settings...**
-3. Ensure all scenes (`Start Screen`, `WorldMap`, `Level 1-1` through
-   `Level 3-4 Boss`, `End Screen`) are listed in **Scenes In Build**.
+3. Ensure all campaign scenes (including `Start Screen`, all `Level` scenes, and
+   `End Screen`) are listed in **Scenes In Build**.
 4. Select **WebGL** as the Platform.
 5. Click **Build** and choose the `build/` directory in the project root.
 
@@ -148,14 +158,15 @@ Once Unity finishes building:
 ### Step 2: Export Xcode Project from Unity
 
 1. In Unity Editor, go to **File > Build Settings...**
-2. Ensure all campaign scenes (`Start Screen`, `WorldMap`, `Level 1-1` through
-   `Level 3-4 Boss`, `End Screen`) are checked under **Scenes In Build**.
+2. Ensure all campaign scenes (including `Start Screen`, all `Level` scenes, and
+   `End Screen`) are checked under **Scenes In Build**.
 3. Platform: Select **Windows, Mac, Linux** → Target Platform: **macOS**.
 4. Check **Create Xcode Project**.
 5. **Version & Build Number Check (For Updates & Fixes):**
     * Go to **Player Settings... > Player**:
-    * Set **Version:** e.g., `1.0.1` *(Marketing Version)*.
-    * Under **Other Settings > Build Number:** Increment to `3` *(App Store
+    * Set **Version:** e.g., `1.2.2` *(Marketing Version)*.
+    * Under **Other Settings > Build Number:** Increment build number *(App
+      Store
       Connect requires a higher Build Number for every new upload)*.
 6. Click **Build** and select an output directory (e.g. `macOS_Xcode_Build`).
 
