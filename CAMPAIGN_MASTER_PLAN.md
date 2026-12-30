@@ -80,11 +80,11 @@ The campaign builds incrementally **one level at a time**, preserving all baseli
 
 ---
 
-### Level 7: Prairie Shield Citadel
+### Level 7: Prairie Shield Citadel (Completed & Released)
 * **Theme:** Massive granite fortress towering over golden Canadian prairie fields and Ukrainian wheatlands (`#3b261e` warm granite sky).
 * **Cultural Landmarks:** Great Shield Granite Towers and Tryzub Hero Flagpole.
-* **Mechanics:** High-speed moving platform gauntlets, double saw arrays, wall-bounce gaps, and bacon pancake health stations.
-* **BGM:** Heroic fortress march chiptune.
+* **Mechanics:** Wall-bounce surfaces (`WallBounceSurface.cs`), high-speed moving platform gauntlets, double saw arrays, wall-bounce gaps, and bacon pancake health stations.
+* **BGM:** Heroic fortress march chiptune (`compose_bgm07.py`).
 
 ---
 

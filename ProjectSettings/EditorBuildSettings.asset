@@ -27,6 +27,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 6.unity
     guid: a6904294f244549378540c6aebb267d3
   - enabled: 1
+    path: Assets/Scenes/Level 7.unity
+    guid: 68ce138f70c39461e87de8556e583c94
+  - enabled: 1
     path: Assets/Scenes/End Screen.unity
     guid: 7d51b63525c5044779c9524389a07216
   m_configObjects: {}

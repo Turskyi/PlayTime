@@ -114,6 +114,15 @@ a no-op (same as Level 3).
   `Level6Art/` = FrozenInuksuk, DniproIceArch, IceBaconPancake, SlipperyIceSlab, FallingIcicle,
   FrostSecretTome, FrostWavingSnail. BGM `BGM_06.wav` (`Tools/compose_bgm06.py`).
   Finish routes Level 5->6->End Screen; version 1.2.0 (build 21).
+- `Level7Builder.cs` + `Assets/Scenes/Level 7.unity` (Prairie Shield Citadel) exist:
+  4-act fortress (`x=[-10..366]`, span 376), sky `#3b261e`, bronze-granite tiles 10-12/27/30
+  (+brass trim 14-16), 3 riveted wall-bounce chimneys (`WallBounceSurface`, opt-in in
+  `PlayerMovement`, zero change in L1-L6), 6 counter-phase moving saws (3 double arrays) +
+  7 chasm saws + 6 spikes, 7 high-speed platforms (4.6-5.6 u/s, incl. diagonal descent),
+  9 animated `Bear`/`Bat` guards, 3 checkpoints. `Level7Art/` = GraniteShieldTower,
+  TryzubFlagpole, PrairieWheatBanner, PrairieBaconPancake, CitadelSecretTome, CitadelWavingSnail,
+  WallBouncePanel. BGM `BGM_07.wav` (`Tools/compose_bgm07.py`).
+  Finish routes Level 6->7->End Screen; version 1.2.1 (build 22).
 - `Finish.cs` routing branches on `SceneManager.GetActiveScene().name`; keep the
   `Level N` -> `Level N+1` -> `End Screen` chain.
 - Do not commit or `git add` unless asked; the working tree may already contain

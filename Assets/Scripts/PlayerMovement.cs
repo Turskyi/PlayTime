@@ -22,6 +22,13 @@ public class PlayerMovement : MonoBehaviour
     private float coyoteTimeCounter;
     private float jumpBufferCounter;
 
+    // Optional wall-bounce state (active only when touching a WallBounceSurface collider; Level 7+)
+    private float wallCoyoteTimer;
+    private int lastWallDir;
+    private float wallJumpLockTimer;
+    private float wallJumpLockVx;
+    private WallBounceSurface activeWallSurface;
+
     private enum MovementState { idle, running, jumping, falling };
 
     private void Start()
@@ -42,8 +49,38 @@ public class PlayerMovement : MonoBehaviour
         Collider2D groundCollider = GetGroundCollider();
         SlipperyIce iceSurface = groundCollider != null ? groundCollider.GetComponent<SlipperyIce>() : null;
 
+        int touchingWallDir = 0;
+        WallBounceSurface touchingWall = groundCollider == null ? GetWallBounceSurface(out touchingWallDir) : null;
+
+        if (groundCollider != null)
+        {
+            coyoteTimeCounter = coyoteTime;
+            wallCoyoteTimer = 0f;
+            wallJumpLockTimer = 0f;
+            activeWallSurface = null;
+        }
+        else
+        {
+            coyoteTimeCounter -= Time.deltaTime;
+            if (touchingWall != null)
+            {
+                activeWallSurface = touchingWall;
+                lastWallDir = touchingWallDir;
+                wallCoyoteTimer = touchingWall.WallCoyoteTime;
+            }
+            else
+            {
+                wallCoyoteTimer -= Time.deltaTime;
+            }
+        }
+
         float nextVx;
-        if (iceSurface != null)
+        if (wallJumpLockTimer > 0f)
+        {
+            wallJumpLockTimer -= Time.deltaTime;
+            nextVx = wallJumpLockVx;
+        }
+        else if (iceSurface != null)
         {
             float targetVx = dirX * moveSpeed;
             float currentVx = rigidbody2d.velocity.x;
@@ -59,16 +96,13 @@ public class PlayerMovement : MonoBehaviour
             nextVx = dirX * moveSpeed;
         }
 
-        rigidbody2d.velocity = new Vector2(nextVx, rigidbody2d.velocity.y);
+        float nextVy = rigidbody2d.velocity.y;
+        if (touchingWall != null && nextVy < -touchingWall.WallSlideSpeed && (dirX == touchingWallDir || dirX == 0f))
+        {
+            nextVy = -touchingWall.WallSlideSpeed;
+        }
 
-        if (groundCollider != null)
-        {
-            coyoteTimeCounter = coyoteTime;
-        }
-        else
-        {
-            coyoteTimeCounter -= Time.deltaTime;
-        }
+        rigidbody2d.velocity = new Vector2(nextVx, nextVy);
 
         // Jump buffer
         if (Input.GetButtonDown("Jump"))
@@ -80,7 +114,7 @@ public class PlayerMovement : MonoBehaviour
             jumpBufferCounter -= Time.deltaTime;
         }
 
-        // Execute Jump
+        // Execute Ground Jump or Wall-Bounce Jump
         if (jumpBufferCounter > 0f && coyoteTimeCounter > 0f)
         {
             if (jumpSoundEffect != null)
@@ -89,6 +123,20 @@ public class PlayerMovement : MonoBehaviour
             }
             rigidbody2d.velocity = new Vector2(rigidbody2d.velocity.x, jumpForce);
             jumpBufferCounter = 0f;
+            coyoteTimeCounter = 0f;
+        }
+        else if (jumpBufferCounter > 0f && wallCoyoteTimer > 0f && activeWallSurface != null)
+        {
+            if (jumpSoundEffect != null)
+            {
+                jumpSoundEffect.Play();
+            }
+            int pushDir = -lastWallDir;
+            wallJumpLockVx = pushDir * activeWallSurface.WallJumpHorizontalSpeed;
+            wallJumpLockTimer = activeWallSurface.WallJumpLockDuration;
+            rigidbody2d.velocity = new Vector2(wallJumpLockVx, activeWallSurface.WallJumpVerticalForce);
+            jumpBufferCounter = 0f;
+            wallCoyoteTimer = 0f;
         }
 
         // Variable Jump Height: releasing jump button cuts upwards velocity in half
@@ -148,5 +196,33 @@ public class PlayerMovement : MonoBehaviour
         if (playerCollider == null) return null;
         RaycastHit2D hit = Physics2D.BoxCast(playerCollider.bounds.center, playerCollider.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
         return hit.collider;
+    }
+
+    private WallBounceSurface GetWallBounceSurface(out int wallDir)
+    {
+        wallDir = 0;
+        if (playerCollider == null) return null;
+        Vector2 boxSize = new Vector2(playerCollider.bounds.size.x, playerCollider.bounds.size.y * 0.78f);
+        RaycastHit2D rightHit = Physics2D.BoxCast(playerCollider.bounds.center, boxSize, 0f, Vector2.right, 0.14f, jumpableGround);
+        if (rightHit.collider != null)
+        {
+            WallBounceSurface surface = rightHit.collider.GetComponent<WallBounceSurface>();
+            if (surface != null)
+            {
+                wallDir = 1;
+                return surface;
+            }
+        }
+        RaycastHit2D leftHit = Physics2D.BoxCast(playerCollider.bounds.center, boxSize, 0f, Vector2.left, 0.14f, jumpableGround);
+        if (leftHit.collider != null)
+        {
+            WallBounceSurface surface = leftHit.collider.GetComponent<WallBounceSurface>();
+            if (surface != null)
+            {
+                wallDir = -1;
+                return surface;
+            }
+        }
+        return null;
     }
 }
