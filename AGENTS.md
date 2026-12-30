@@ -123,6 +123,18 @@ a no-op (same as Level 3).
   TryzubFlagpole, PrairieWheatBanner, PrairieBaconPancake, CitadelSecretTome, CitadelWavingSnail,
   WallBouncePanel. BGM `BGM_07.wav` (`Tools/compose_bgm07.py`).
   Finish routes Level 6->7->End Screen; version 1.2.1 (build 22).
+- `Level8Builder.cs` + `Assets/Scenes/Level 8.unity` (Cosmic Aurora Citadel — Finale) exist:
+  4-act celestial citadel (`x=[-12..396]`, span 408), sky `#13102b` + starfield/aurora curtains,
+  gilded riveted plates 110-112/128-130/141-142 (+spiral emblems 49-50/68-69),
+  6 `AuroraBouncePad` launchers, 6 out-of-phase `StarlightPhasePlatform` bridges,
+  5 `CometPendulum` traps (12-13/24 clear windows), diagonal + 4-WP orbit cosmic lifts,
+  10 unused animated `Dino`/`Slimer`/`Eagle Dive Attack` guards, 3-HP `AuroraSentinelBoss`
+  (Astral Knyaz) gating the `Aurora Gate Barrier`, `FinalHeroCrown`, 48 gems, 3 pancakes,
+  secret tome, hidden waving snail, 3 checkpoints. `Level8Art/` (16 sprites,
+  `Tools/generate_level8_art.py`), BGM `BGM_08.wav` (`Tools/compose_bgm08.py`).
+  Note: in Unity 2022.3 batchmode, cycle `tileCol.usedByComposite` + `ProcessTilemapChanges()`
+  before `CompositeCollider2D.GenerateGeometry()` or row `y=0` can be deferred.
+  Finish routes Level 7->8->End Screen; version 1.2.2 (build 23).
 - `Finish.cs` routing branches on `SceneManager.GetActiveScene().name`; keep the
   `Level N` -> `Level N+1` -> `End Screen` chain.
 - Do not commit or `git add` unless asked; the working tree may already contain
