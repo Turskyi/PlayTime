@@ -7,10 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		055D442A99B7773F41D51BAA /* libmonobdwgc-2.0.dylib in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = D47E46BBA1E6D7EFE3B3282F /* libmonobdwgc-2.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		2DFF49C9993F891A8061B8F9 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 07DB4A908693E60C9408D2A5 /* PrivacyInfo.xcprivacy */; };
-		4A58411D9828F9890453F6B6 /* MonoBleedingEdge in CopyFiles */ = {isa = PBXBuildFile; fileRef = EA6A4FB2B6064BC7C8E483CB /* MonoBleedingEdge */; };
-		5F6640A3BA1A66E1F833FC49 /* libMonoPosixHelper.dylib in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8B3A46E0993CA4A7344698D2 /* libMonoPosixHelper.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		075A4C3D8340861A31EF0EC9 /* libMonoPosixHelper.dylib in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = EADE4C45B5E6B565D556D684 /* libMonoPosixHelper.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		0EE442899AB9149A3000B78E /* MonoBleedingEdge in CopyFiles */ = {isa = PBXBuildFile; fileRef = 91D64355AAF3818BE80B7E7E /* MonoBleedingEdge */; };
+		307D4C618327EA8E4F1E996F /* lib_burst_generated.bundle in CopyPlugIns */ = {isa = PBXBuildFile; fileRef = B0104F49957FFC20711B4247 /* lib_burst_generated.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		750575B4214B38CE004B1B34 /* UnityPlayer.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 750575B3214B38CE004B1B34 /* UnityPlayer.dylib */; };
 		750575B5214B3DF2004B1B34 /* UnityPlayer.dylib in Embed Libraries */ = {isa = PBXBuildFile; fileRef = 750575B3214B38CE004B1B34 /* UnityPlayer.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		752CA83E2149E6C400295EFC /* Main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 752CA83D2149E6C400295EFC /* Main.cpp */; };
@@ -18,34 +17,23 @@
 		75E7179121715210002B2479 /* DefaultPreferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 75E7178E21715210002B2479 /* DefaultPreferences.plist */; };
 		75E7179221715210002B2479 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = 75E7178F21715210002B2479 /* Data */; };
 		75E7179321715210002B2479 /* PlayerIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 75E7179021715210002B2479 /* PlayerIcon.icns */; };
+		9569455599CA6361E03E2C4F /* libmono-native.dylib in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = EED44C88954A1E406EF443E7 /* libmono-native.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AFE44D7A9D80649297088F79 /* libmonobdwgc-2.0.dylib in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 72A34C90B6CD2DEBE4580E13 /* libmonobdwgc-2.0.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		CDD5792C240E027400DEA632 /* MainMenu.nib in Resources */ = {isa = PBXBuildFile; fileRef = CDD5792B240E027400DEA632 /* MainMenu.nib */; };
-		D4324B8AB540E4F20875F7CB /* lib_burst_generated.bundle in CopyPlugIns */ = {isa = PBXBuildFile; fileRef = ADC147C7BA34D524EF91877E /* lib_burst_generated.bundle */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		DFCC45A292C3A05F873AD7C6 /* libmono-native.dylib in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8403476E88BC88819D61F411 /* libmono-native.dylib */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		14A74F4299E8327C0625D304 /* Embed Frameworks */ = {
+		603C4BC7889E788C28EC4765 /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				055D442A99B7773F41D51BAA /* libmonobdwgc-2.0.dylib in Embed Frameworks */,
-				5F6640A3BA1A66E1F833FC49 /* libMonoPosixHelper.dylib in Embed Frameworks */,
-				DFCC45A292C3A05F873AD7C6 /* libmono-native.dylib in Embed Frameworks */,
+				AFE44D7A9D80649297088F79 /* libmonobdwgc-2.0.dylib in Embed Frameworks */,
+				075A4C3D8340861A31EF0EC9 /* libMonoPosixHelper.dylib in Embed Frameworks */,
+				9569455599CA6361E03E2C4F /* libmono-native.dylib in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		408346A18362892319378E3D /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = Contents;
-			dstSubfolderSpec = 1;
-			files = (
-				4A58411D9828F9890453F6B6 /* MonoBleedingEdge in CopyFiles */,
-			);
-			name = CopyFiles;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		750575B6214B3DF2004B1B34 /* Embed Libraries */ = {
@@ -59,21 +47,32 @@
 			name = "Embed Libraries";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		861844D2B43B25DD0515359A /* CopyPlugIns */ = {
+		BE6E44518C9EF98AD24BF3D2 /* CopyPlugIns */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				D4324B8AB540E4F20875F7CB /* lib_burst_generated.bundle in CopyPlugIns */,
+				307D4C618327EA8E4F1E996F /* lib_burst_generated.bundle in CopyPlugIns */,
 			);
 			name = CopyPlugIns;
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E16A449DB2FDC008556EEE40 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents;
+			dstSubfolderSpec = 1;
+			files = (
+				0EE442899AB9149A3000B78E /* MonoBleedingEdge in CopyFiles */,
+			);
+			name = CopyFiles;
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		07DB4A908693E60C9408D2A5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = PrivacyInfo.xcprivacy; name = PrivacyInfo.xcprivacy; path = "Play Time/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
+		72A34C90B6CD2DEBE4580E13 /* libmonobdwgc-2.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libmonobdwgc-2.0.dylib"; path = "Play Time/Frameworks/libmonobdwgc-2.0.dylib"; sourceTree = SOURCE_ROOT; };
 		750575B3214B38CE004B1B34 /* UnityPlayer.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = UnityPlayer.dylib; path = "Play Time/Frameworks/UnityPlayer.dylib"; sourceTree = "<group>"; };
 		752CA8282149E6C100295EFC /* Play Time.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Play Time.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		752CA83C2149E6C400295EFC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -82,13 +81,11 @@
 		75E7178E21715210002B2479 /* DefaultPreferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = DefaultPreferences.plist; path = "Play Time/Resources/DefaultPreferences.plist"; sourceTree = "<group>"; };
 		75E7178F21715210002B2479 /* Data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Data; path = "Play Time/Resources/Data"; sourceTree = "<group>"; };
 		75E7179021715210002B2479 /* PlayerIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = PlayerIcon.icns; path = "Play Time/Resources/PlayerIcon.icns"; sourceTree = "<group>"; };
-		8403476E88BC88819D61F411 /* libmono-native.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libmono-native.dylib"; path = "Play Time/Frameworks/libmono-native.dylib"; sourceTree = SOURCE_ROOT; };
-		8B3A46E0993CA4A7344698D2 /* libMonoPosixHelper.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libMonoPosixHelper.dylib; path = "Play Time/Frameworks/libMonoPosixHelper.dylib"; sourceTree = SOURCE_ROOT; };
-		ADC147C7BA34D524EF91877E /* lib_burst_generated.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = lib_burst_generated.bundle; path = "Play Time/PlugIns/lib_burst_generated.bundle"; sourceTree = SOURCE_ROOT; };
+		91D64355AAF3818BE80B7E7E /* MonoBleedingEdge */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MonoBleedingEdge; path = "Play Time/MonoBleedingEdge"; sourceTree = SOURCE_ROOT; };
+		B0104F49957FFC20711B4247 /* lib_burst_generated.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; name = lib_burst_generated.bundle; path = "Play Time/Plugins/lib_burst_generated.bundle"; sourceTree = SOURCE_ROOT; };
 		CDD5792B240E027400DEA632 /* MainMenu.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; name = MainMenu.nib; path = "Play Time/Resources/MainMenu.nib"; sourceTree = "<group>"; };
-		D47E46BBA1E6D7EFE3B3282F /* libmonobdwgc-2.0.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libmonobdwgc-2.0.dylib"; path = "Play Time/Frameworks/libmonobdwgc-2.0.dylib"; sourceTree = SOURCE_ROOT; };
-		EA6A4FB2B6064BC7C8E483CB /* MonoBleedingEdge */ = {isa = PBXFileReference; lastKnownFileType = folder; name = MonoBleedingEdge; path = "Play Time/MonoBleedingEdge"; sourceTree = SOURCE_ROOT; };
-		F2434EF5BDF3FD51E2AFD7AC /* ApplePrivacyManifestsMerge.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = ApplePrivacyManifestsMerge.txt; path = "Play Time/ApplePrivacyManifestsMerge.txt"; sourceTree = SOURCE_ROOT; };
+		EADE4C45B5E6B565D556D684 /* libMonoPosixHelper.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libMonoPosixHelper.dylib; path = "Play Time/Frameworks/libMonoPosixHelper.dylib"; sourceTree = SOURCE_ROOT; };
+		EED44C88954A1E406EF443E7 /* libmono-native.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libmono-native.dylib"; path = "Play Time/Frameworks/libmono-native.dylib"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -134,11 +131,9 @@
 			children = (
 				752CA83C2149E6C400295EFC /* Info.plist */,
 				752CA83D2149E6C400295EFC /* Main.cpp */,
-				C1AD41D58260A6C463CC7538 /* PlugIns */,
-				9FD14D2D88A0F900BEE24F82 /* Frameworks */,
-				EA6A4FB2B6064BC7C8E483CB /* MonoBleedingEdge */,
-				07DB4A908693E60C9408D2A5 /* PrivacyInfo.xcprivacy */,
-				F2434EF5BDF3FD51E2AFD7AC /* ApplePrivacyManifestsMerge.txt */,
+				91C6456599B15035DECE2A78 /* Plugins */,
+				F0ED4B1199040575F816A40E /* Frameworks */,
+				91D64355AAF3818BE80B7E7E /* MonoBleedingEdge */,
 			);
 			path = "Play Time";
 			sourceTree = "<group>";
@@ -155,22 +150,22 @@
 			name = Resources;
 			sourceTree = "<group>";
 		};
-		9FD14D2D88A0F900BEE24F82 /* Frameworks */ = {
+		91C6456599B15035DECE2A78 /* Plugins */ = {
 			isa = PBXGroup;
 			children = (
-				D47E46BBA1E6D7EFE3B3282F /* libmonobdwgc-2.0.dylib */,
-				8B3A46E0993CA4A7344698D2 /* libMonoPosixHelper.dylib */,
-				8403476E88BC88819D61F411 /* libmono-native.dylib */,
+				B0104F49957FFC20711B4247 /* lib_burst_generated.bundle */,
 			);
-			path = Frameworks;
+			path = Plugins;
 			sourceTree = "<group>";
 		};
-		C1AD41D58260A6C463CC7538 /* PlugIns */ = {
+		F0ED4B1199040575F816A40E /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				ADC147C7BA34D524EF91877E /* lib_burst_generated.bundle */,
+				72A34C90B6CD2DEBE4580E13 /* libmonobdwgc-2.0.dylib */,
+				EADE4C45B5E6B565D556D684 /* libMonoPosixHelper.dylib */,
+				EED44C88954A1E406EF443E7 /* libmono-native.dylib */,
 			);
-			path = PlugIns;
+			path = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -184,9 +179,9 @@
 				752CA8252149E6C100295EFC /* Frameworks */,
 				752CA8262149E6C100295EFC /* Resources */,
 				750575B6214B3DF2004B1B34 /* Embed Libraries */,
-				861844D2B43B25DD0515359A /* CopyPlugIns */,
-				14A74F4299E8327C0625D304 /* Embed Frameworks */,
-				408346A18362892319378E3D /* CopyFiles */,
+				BE6E44518C9EF98AD24BF3D2 /* CopyPlugIns */,
+				603C4BC7889E788C28EC4765 /* Embed Frameworks */,
+				E16A449DB2FDC008556EEE40 /* CopyFiles */,
 			);
 			buildRules = (
 			);
@@ -208,11 +203,10 @@
 				TargetAttributes = {
 					752CA8272149E6C100295EFC = {
 						CreatedOnToolsVersion = 9.4.1;
-						UnityMainTarget = 1;
 					};
 				};
 			};
-			buildConfigurationList = 752CA8232149E6C100295EFC /* Build configuration list for PBXProject "macOS_Xcode_Build" */;
+			buildConfigurationList = 752CA8232149E6C100295EFC /* Build configuration list for PBXProject "Unity-iPhone" */;
 			compatibilityVersion = "Xcode 9.3";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -221,7 +215,7 @@
 				Base,
 			);
 			mainGroup = 752CA81F2149E6C100295EFC;
-			productRefGroup = 752CA8292149E6C100295EFC /* Products */;
+			productRefGroup = 752CA8292149E6C100295EFC;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -240,7 +234,6 @@
 				75E7179221715210002B2479 /* Data in Resources */,
 				75E7179321715210002B2479 /* PlayerIcon.icns in Resources */,
 				75D2DE1F2175685A0038651C /* unity default resources in Resources */,
-				2DFF49C9993F891A8061B8F9 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -370,28 +363,12 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 23;
-				DEVELOPMENT_TEAM = 26QZ8BPZFL;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
-				ENABLE_RESOURCE_ACCESS_USB = NO;
 				INFOPLIST_FILE = "Play Time/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Play Time";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0.0;
-				MARKETING_VERSION = 1.2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.turskyi.playtime;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				UNITY_RUNTIME_VERSION = 2022.3.62f3;
+				UNITY_RUNTIME_VERSION = 2022.2.21f1;
 				UNITY_SCRIPTING_IL2CPP = 0;
 				VALID_ARCHS = "arm64 x86_64";
 			};
@@ -402,28 +379,12 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 23;
-				DEVELOPMENT_TEAM = 26QZ8BPZFL;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
-				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
-				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
-				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
-				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
-				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
-				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
-				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
-				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
-				ENABLE_RESOURCE_ACCESS_USB = NO;
 				INFOPLIST_FILE = "Play Time/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Play Time";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0.0;
-				MARKETING_VERSION = 1.2.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.turskyi.playtime;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				UNITY_RUNTIME_VERSION = 2022.3.62f3;
+				UNITY_RUNTIME_VERSION = 2022.2.21f1;
 				UNITY_SCRIPTING_IL2CPP = 0;
 				VALID_ARCHS = "arm64 x86_64";
 			};
@@ -432,7 +393,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		752CA8232149E6C100295EFC /* Build configuration list for PBXProject "macOS_Xcode_Build" */ = {
+		752CA8232149E6C100295EFC /* Build configuration list for PBXProject "Unity-iPhone" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				752CA8402149E6C400295EFC /* Debug */,

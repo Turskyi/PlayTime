@@ -93,7 +93,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            nextVx = dirX * moveSpeed;
+            nextVx = dirX * moveSpeed + GetCarrierVelocityX(groundCollider);
         }
 
         float nextVy = rigidbody2d.velocity.y;
@@ -196,6 +196,15 @@ public class PlayerMovement : MonoBehaviour
         if (playerCollider == null) return null;
         RaycastHit2D hit = Physics2D.BoxCast(playerCollider.bounds.center, playerCollider.bounds.size, 0f, Vector2.down, .1f, jumpableGround);
         return hit.collider;
+    }
+
+    // Horizontal speed of the platform the player is standing on, so the player
+    // is carried along instead of the platform sliding out from under them.
+    private float GetCarrierVelocityX(Collider2D groundCollider)
+    {
+        if (groundCollider == null) return 0f;
+        WaypointFollower carrier = groundCollider.GetComponentInParent<WaypointFollower>();
+        return carrier != null ? carrier.VelocityX : 0f;
     }
 
     private WallBounceSurface GetWallBounceSurface(out int wallDir)

@@ -7,7 +7,7 @@
     <key>CFBundleExecutable</key>
     <string>Play Time</string>
     <key>CFBundleGetInfoString</key>
-    <string>Unity Player version 2022.3.62f3 (96770f904ca7). (c) 2005-2025 Unity Technologies. All rights reserved.</string>
+    <string>Unity Player version 2022.2.21f1 (4907324dc95b). (c) 2005-2023 Unity Technologies. All rights reserved.</string>
     <key>CFBundleIconFile</key>
     <string>PlayerIcon.icns</string>
     <key>CFBundleIdentifier</key>
@@ -40,6 +40,6 @@
     <key>NSPrincipalClass</key>
     <string>PlayerApplication</string>
     <key>UnityBuildNumber</key>
-    <string>96770f904ca7</string>
+    <string>4907324dc95b</string>
   </dict>
 </plist>

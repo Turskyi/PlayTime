@@ -9,7 +9,8 @@ extern "C"
 }
 #endif
 
-int main(int argc, const char *argv[]) {
+int main(int argc, const char *argv[])
+{
 #if UNITY_ASAN
     unity_asan_configure();
 #endif
