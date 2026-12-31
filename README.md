@@ -134,6 +134,28 @@ Once Unity finishes building:
 
 ---
 
+## How to Deploy & Release to Web (Firebase Hosting)
+
+To update and release the live web version hosted on **[play-time-2d.web.app](https://play-time-2d.web.app)**:
+
+1. **Build WebGL in Unity:**
+   * Open the project in **Unity Editor**.
+   * Go to **File > Build Settings...**
+   * Select **WebGL** under Platform.
+   * Click **Build** and choose the `build/` directory in the project root.
+
+2. **Commit & Push Updated WebGL Build:**
+   ```bash
+   git add build/
+   git commit -m "Update WebGL build for Firebase Hosting"
+   git push origin master
+   ```
+
+3. **Automated CI/CD Deployment:**
+   * GitHub Actions ([`.github/workflows/github_web_ci.yml`](file:///.github/workflows/github_web_ci.yml)) automatically deploys the compiled WebGL files in `build/` directly to **[play-time-2d.web.app](https://play-time-2d.web.app)** after every push to `master`!
+
+---
+
 ## How to Release on macOS App Store (App Store Connect)
 
 ### Step 0: Register App ID on Apple Developer Portal
