@@ -15,6 +15,10 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
+      - name: Copy Privacy Policy to Build
+        run: |
+          mkdir -p build
+          cp privacy.html build/privacy.html
       - name: Deploy to Firebase hosting
         uses: w9jds/firebase-action@v16.0.1
         with:

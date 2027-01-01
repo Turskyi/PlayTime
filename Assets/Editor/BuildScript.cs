@@ -28,6 +28,13 @@ public static class BuildScript
         if (summary.result == BuildResult.Succeeded)
         {
             Debug.Log("WebGL Build Succeeded: " + summary.totalSize + " bytes");
+            string sourcePrivacy = "privacy.html";
+            string destPrivacy = "build/privacy.html";
+            if (System.IO.File.Exists(sourcePrivacy))
+            {
+                System.IO.File.Copy(sourcePrivacy, destPrivacy, true);
+                Debug.Log("Restored privacy.html to build directory.");
+            }
         }
         else if (summary.result == BuildResult.Failed)
         {
