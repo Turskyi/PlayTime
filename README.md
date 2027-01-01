@@ -195,13 +195,14 @@ To update and release the live web version hosted on **[play-time-2d.web.app](ht
 ### Step 3: Configure Xcode & Perform Mandatory Smoke Test
 
 1. Open the exported `.xcodeproj` file in **Xcode**.
-2. In **Signing & Capabilities**:
+2. **Privacy Manifest Check (`ITMS-91061` prevention):** Ensure `PrivacyInfo.xcprivacy` is present in your Xcode project navigator and added to the app target's **Copy Bundle Resources** build phase (declaring file timestamp, system boot time, disk space, and user defaults required reason APIs for `UnityPlayer.dylib`).
+3. In **Signing & Capabilities**:
     * Check **Automatically manage signing** and select your **Apple Developer
       Team**.
     * Click **`+ Capability`** -> Add **App Sandbox** *(required by Apple)*.
-3. In **Build Settings** → Set **macOS Deployment Target** to **`14.0`** (or
+4. In **Build Settings** → Set **macOS Deployment Target** to **`14.0`** (or
    `12.0`+).
-4. **MANDATORY SMOKE TEST:**
+5. **MANDATORY SMOKE TEST:**
     * In the top destination bar, select **My Mac** as the run destination.
     * Click **Run (`▶`)** in Xcode to launch the app locally.
     * Click **Start Game**, navigate Dim across the map, jump on platforms, and
