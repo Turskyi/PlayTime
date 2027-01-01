@@ -5,6 +5,7 @@
   batch mode, running tests or verification scripts, or restarting an app to
   release a lock when safe to do so). Only hand off steps that genuinely require
   human input, credentials, hardware, or interactive playtesting/judgment.
+- **NEVER COMMIT ANYTHING!!!!!** Do not run `git commit` or automatically commit changes unless the user explicitly asks you to do so.
 - **Preserve baseline scenes:** Keep `Start Screen`, `Level 1`, `Level 2`, `Level 3`,
   and `End Screen` untouched unless the user explicitly asks to modify them.
 - **Absolute Human Uniqueness Rule:** Zero duplication of platforming structures,
