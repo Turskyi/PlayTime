@@ -63,3 +63,7 @@ crashlytics-build.properties
 /workspace.xml
 /Assets/firebase/x86_64/
 x86_64
+
+# Xcode builds
+/macOS_Xcode_Build/
+
