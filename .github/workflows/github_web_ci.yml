@@ -17,8 +17,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Copy Privacy Policy to Build
         run: |
-          mkdir -p build
-          cp privacy.html build/privacy.html
+          mkdir -p build/privacy
+          cp privacy/index.html build/privacy/index.html
       - name: Deploy to Firebase hosting
         uses: w9jds/firebase-action@v16.0.1
         with:
